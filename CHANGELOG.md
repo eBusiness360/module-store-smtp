@@ -2,6 +2,11 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [1.0.1] - 2026-12-01 — Packaging
+
+### Modifié
+- `composer.json` : champ `version` et mots-clés alignés sur les autres modules Maxcode. Aucun changement de code.
+
 ## [1.0.0] - 2026-12-01 — Première version
 
 ### Ajouté
