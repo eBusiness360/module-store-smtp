@@ -1,0 +1,13 @@
+# Changelog — Maxcode_StoreSmtp
+
+Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
+
+## [1.0.0] - 2026-12-01 — Première version
+
+### Ajouté
+- Les réglages SMTP natifs (`system/smtp/*`) sont lus pour la vue magasin de chaque e-mail, et non pour la
+  boutique active : les e-mails envoyés depuis l'admin, par le cron ou en asynchrone partent avec le serveur
+  SMTP de leur boutique.
+- « Désactiver les communications par e-mail » est lu de la même façon (remplace le plugin natif `EmailDisable`).
+- Note sous le champ *Transport* ; traductions fr_FR et en_US embarquées.
+- Tests unitaires et d'intégration.

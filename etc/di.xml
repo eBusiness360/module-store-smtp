@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author    eBusiness360 – Maxime LESGUILLIER aka Maxcode
+ * @copyright Copyright © 2026 eBusiness360 – Maxime LESGUILLIER aka Maxcode. Tous droits réservés.
+ * @license   Licence propriétaire — voir le fichier LICENSE
+ * @package   Maxcode_StoreSmtp
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- 1. Note the store of the email while the message is being built. -->
+    <type name="Magento\Framework\Mail\Template\TransportBuilder">
+        <plugin name="maxcode_store_smtp_capture_store" type="Maxcode\StoreSmtp\Plugin\CaptureEmailStore"/>
+    </type>
+
+    <!-- 2. Each native transport reads system/smtp/* for that store (one config reader per transport). -->
+    <type name="Magento\Email\Model\Transport">
+        <arguments>
+            <argument name="scopeConfig" xsi:type="object" shared="false">Maxcode\StoreSmtp\Model\Config\EmailScopeConfig</argument>
+        </arguments>
+    </type>
+
+    <!-- 3. "Disable Email Communications" is also read for the store of the email. Same behaviour as the native
+            plugin, which it replaces, when the store is not known. -->
+    <type name="Magento\Framework\Mail\TransportInterface">
+        <plugin name="EmailDisable" disabled="true"/>
+        <plugin name="maxcode_store_smtp_disable" type="Maxcode\StoreSmtp\Plugin\StoreAwareEmailDisable"/>
+    </type>
+</config>

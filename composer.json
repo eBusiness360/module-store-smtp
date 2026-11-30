@@ -1,0 +1,19 @@
+{
+    "name": "maxcode/module-store-smtp",
+    "description": "EN: Makes the native SMTP settings of Magento 2.4.8+ apply per store view: every transactional email is sent with the SMTP server of its own store, also when it is sent from the admin, by cron or asynchronously. FR : Applique par vue magasin les réglages SMTP natifs de Magento 2.4.8+ : chaque e-mail transactionnel part avec le serveur SMTP de sa propre boutique, y compris depuis l'admin, le cron ou en asynchrone.",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "keywords": ["magento2", "smtp", "email", "multi-store", "transport"],
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0",
+        "magento/framework": "^103.0.8",
+        "magento/module-email": "^101.1.8",
+        "magento/module-store": "*"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {
+            "Maxcode\\StoreSmtp\\": ""
+        }
+    }
+}
