@@ -11,6 +11,7 @@ namespace Maxcode\StoreSmtp\Plugin;
 
 use Magento\Framework\Mail\Template\TransportBuilder;
 use Magento\Framework\Mail\TransportInterface;
+use Maxcode\StoreSmtp\Model\Config;
 use Maxcode\StoreSmtp\Model\EmailStoreContext;
 use Maxcode\StoreSmtp\Model\StoreIdResolver;
 
@@ -21,12 +22,15 @@ use Maxcode\StoreSmtp\Model\StoreIdResolver;
  *
  * Callers already give that store to the builder: setTemplateOptions(['store' => $storeId]) and, for the
  * sender identity, setFromByScope($from, $storeId). Nothing is changed in what they pass.
+ *
+ * When the module is disabled nothing is noted: every email then follows Magento's native behaviour.
  */
 class CaptureEmailStore
 {
     public function __construct(
         private readonly EmailStoreContext $emailStoreContext,
-        private readonly StoreIdResolver $storeIdResolver
+        private readonly StoreIdResolver $storeIdResolver,
+        private readonly Config $config
     ) {
     }
 
@@ -37,6 +41,9 @@ class CaptureEmailStore
      */
     public function beforeSetTemplateOptions(TransportBuilder $subject, $templateOptions)
     {
+        if (!$this->config->isEnabled()) {
+            return null;
+        }
         $storeId = is_array($templateOptions) ? $this->storeIdResolver->resolve($templateOptions['store'] ?? null) : null;
         if ($storeId !== null) {
             $this->emailStoreContext->setBuilderStore($subject, EmailStoreContext::SOURCE_TEMPLATE, $storeId);
@@ -54,6 +61,9 @@ class CaptureEmailStore
      */
     public function beforeSetFromByScope(TransportBuilder $subject, $from, $scopeId = null)
     {
+        if (!$this->config->isEnabled()) {
+            return null;
+        }
         $storeId = $this->storeIdResolver->resolve($scopeId);
         if ($storeId !== null) {
             $this->emailStoreContext->setBuilderStore($subject, EmailStoreContext::SOURCE_SENDER, $storeId);

@@ -12,6 +12,7 @@ namespace Maxcode\StoreSmtp\Test\Unit\Plugin;
 use Magento\Framework\Mail\Template\TransportBuilder;
 use Magento\Framework\Mail\TransportInterface;
 use Magento\Store\Model\StoreManagerInterface;
+use Maxcode\StoreSmtp\Model\Config;
 use Maxcode\StoreSmtp\Model\EmailStoreContext;
 use Maxcode\StoreSmtp\Model\StoreIdResolver;
 use Maxcode\StoreSmtp\Plugin\CaptureEmailStore;
@@ -26,11 +27,36 @@ class CaptureEmailStoreTest extends TestCase
     protected function setUp(): void
     {
         $this->context = new EmailStoreContext();
-        $this->plugin = new CaptureEmailStore(
-            $this->context,
-            new StoreIdResolver($this->createMock(StoreManagerInterface::class))
-        );
+        $this->plugin = $this->makePlugin(true);
         $this->builder = $this->createMock(TransportBuilder::class);
+    }
+
+    private function makePlugin(bool $enabled): CaptureEmailStore
+    {
+        $config = $this->createMock(Config::class);
+        $config->method('isEnabled')->willReturn($enabled);
+
+        return new CaptureEmailStore(
+            $this->context,
+            new StoreIdResolver($this->createMock(StoreManagerInterface::class)),
+            $config
+        );
+    }
+
+    public function testDisabledModuleNotesNoStore(): void
+    {
+        $plugin = $this->makePlugin(false);
+        self::assertNull($plugin->beforeSetTemplateOptions($this->builder, ['area' => 'frontend', 'store' => 6]));
+        self::assertNull($plugin->beforeSetFromByScope($this->builder, 'general', 6));
+
+        $transport = $this->createMock(TransportInterface::class);
+        $built = $plugin->aroundGetTransport($this->builder, function () use ($transport) {
+            self::assertNull($this->context->getBuildingStoreId());
+            return $transport;
+        });
+
+        self::assertSame($transport, $built);
+        self::assertNull($this->context->getTransportStoreId($transport));
     }
 
     public function testTransportIsBuiltInsideTheTemplateStoreAndBoundToIt(): void

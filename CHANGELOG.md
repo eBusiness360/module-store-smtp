@@ -2,6 +2,22 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.0] - 2026-12-10 — Section dans l'onglet Maxcode, désactivé à l'installation
+
+### Ajouté
+- Section *SMTP* dans l'onglet « Maxcode by eBusiness360.fr », avec l'interrupteur « Activer le module » (Non par défaut).
+- Les paramètres d'envoi des e-mails natifs (`system/smtp/*`) sont réglables dans cette section, par site et par vue
+  magasin ; le groupe natif d'Avancé > Système est masqué. Les valeurs restent enregistrées aux mêmes chemins.
+- Data patch `KeepModuleEnabledOnUpgrade` : une boutique qui avait déjà des réglages SMTP par site ou par vue garde
+  le module actif à la mise à jour.
+
+### Corrigé
+- Les champs *Nom d'utilisateur* et *Mot de passe* SMTP ne sont plus remplis par le navigateur avec
+  l'identifiant de l'admin (qui était alors enregistré comme identifiant SMTP).
+
+### Modifié
+- Module désactivé : aucun e-mail n'est rattaché à sa boutique, Magento fonctionne comme d'origine.
+
 ## [1.0.2] - 2026-12-02 — Maxcode Core installé avec le module
 
 ### Modifié

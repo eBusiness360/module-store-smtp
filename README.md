@@ -15,6 +15,11 @@ be **active** when the email leaves, not for the store the email belongs to:
 In a multi-store shop with one SMTP account per brand, admin and cron emails of store view B leave through the
 server of the default scope, with the sender address of store B: SPF and DMARC fail and Gmail rejects them.
 
+## Configuration
+
+*Stores > Configuration > Maxcode by eBusiness360.fr > SMTP*: main switch **Enable the module** (No after a
+first install) and Magento's native mail sending settings, moved there from *Advanced > System*.
+
 ## What it does
 
 - Every email built by Magento's `TransportBuilder` is sent with the `system/smtp/*` settings of **its own
@@ -46,6 +51,10 @@ bin/magento setup:upgrade
 ---
 
 ## Français
+
+*Magasins > Configuration > Maxcode by eBusiness360.fr > SMTP* : interrupteur **Activer le module** (Non à la
+première installation) et paramètres d'envoi natifs de Magento, déplacés depuis *Avancé > Système*.
+
 
 Magento 2.4.8 a un transport SMTP natif (*Magasins > Configuration > Avancé > Système > Paramètres d'envoi des
 e-mails*), réglable par vue magasin. Mais il lit ces réglages pour la boutique **active** au moment de l'envoi,
