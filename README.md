@@ -38,10 +38,18 @@ first install) and Magento's native mail sending settings, moved there from *Adv
 Magento Open Source / Adobe Commerce **2.4.8 or later**, PHP 8.2 to 8.4.
 
 ```bash
+bin/magento maintenance:enable
 composer require "maxcode/module-store-smtp:*"
-bin/magento module:enable Maxcode_StoreSmtp
 bin/magento setup:upgrade
+bin/magento setup:di:compile
+bin/magento setup:static-content:deploy fr_FR en_US
+bin/magento cache:flush
+bin/magento maintenance:disable
 ```
+
+- **Update**: the same commands, with `composer update "maxcode/*"` instead of the `composer require` line.
+- Replace `fr_FR en_US` with the languages of your store and its admin.
+- Developer mode: skip `setup:di:compile` and `setup:static-content:deploy`.
 
 ## Tests
 
