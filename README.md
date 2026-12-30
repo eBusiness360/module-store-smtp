@@ -38,7 +38,7 @@ first install) and Magento's native mail sending settings, moved there from *Adv
 Magento Open Source / Adobe Commerce **2.4.8 or later**, PHP 8.2 to 8.4.
 
 ```bash
-composer require maxcode/module-store-smtp
+composer require "maxcode/module-store-smtp:*"
 bin/magento module:enable Maxcode_StoreSmtp
 bin/magento setup:upgrade
 ```
